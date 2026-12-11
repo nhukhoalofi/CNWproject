@@ -23,7 +23,7 @@
 <c:url var="adminMajorsUrl" value="/admin/majors" />
 <c:url var="adminNewsUrl" value="/admin/news" />
 <c:url var="stylesheetUrl" value="/assets/css/site.css"><c:param name="v" value="3" /></c:url>
-<c:url var="portalHeaderStylesheetUrl" value="/assets/css/portal-header.css"><c:param name="v" value="5" /></c:url>
+<c:url var="portalHeaderStylesheetUrl" value="/assets/css/portal-header.css"><c:param name="v" value="8" /></c:url>
 <c:url var="campusStylesheetUrl" value="/assets/css/campus-pages.css"><c:param name="v" value="4" /></c:url>
 <c:url var="dutAboutStylesheetUrl" value="/assets/css/dut-about.css" />
 <c:url var="dutStudentsStylesheetUrl" value="/assets/css/dut-students.css" />
@@ -93,21 +93,30 @@
                             <button class="button button-primary" type="submit">Tìm</button>
                         </form>
                     </details>
-                    <details class="portal-account-toggle">
-                        <summary class="portal-account-trigger" aria-controls="portal-account-panel">
-                            <span class="portal-account-icon" aria-hidden="true"></span>
-                            <c:choose>
-                                <c:when test="${not empty currentUser}">
-                                    <span class="visually-hidden">Tài khoản của </span>
-                                    <span class="portal-account-name" title="<c:out value='${currentUser.fullName}' />"><c:out value="${currentUser.fullName}" /></span>
-                                </c:when>
-                                <c:otherwise>Tài khoản</c:otherwise>
-                            </c:choose>
-                            <span class="portal-nav-chevron" aria-hidden="true"></span>
-                        </summary>
-                        <div class="portal-account-panel" id="portal-account-panel">
-                            <c:choose>
-                                <c:when test="${not empty currentUser}">
+                    <c:choose>
+                        <c:when test="${empty currentUser}">
+                            <div class="portal-utility-links portal-auth-links">
+                                <a href="<c:out value='${loginUrl}' />" <c:if test="${activePage eq 'login'}">aria-current="page"</c:if>>Đăng nhập</a>
+                                <a class="portal-register-link" href="<c:out value='${registerUrl}' />" <c:if test="${activePage eq 'register'}">aria-current="page"</c:if>>Đăng ký</a>
+                            </div>
+                        </c:when>
+                        <c:otherwise>
+                            <c:set var="accountRoleLabel" value="${currentUser.admin ? 'Quản trị viên' : 'Người dùng'}" />
+                            <details class="portal-account-toggle">
+                                <summary class="portal-account-trigger" aria-controls="portal-account-panel">
+                                    <span class="portal-account-icon" aria-hidden="true"></span>
+                                    <span class="portal-account-label">
+                                        <span class="portal-account-name" title="<c:out value='${currentUser.fullName}' />"><c:out value="${currentUser.fullName}" /></span>
+                                        <span class="portal-account-role-text"><c:out value="${accountRoleLabel}" /></span>
+                                    </span>
+                                    <span class="portal-nav-chevron" aria-hidden="true"></span>
+                                </summary>
+                                <div class="portal-account-panel" id="portal-account-panel">
+                                    <div class="portal-account-identity">
+                                        <p class="portal-account-role${currentUser.admin ? ' portal-account-role-admin' : ''}"><c:out value="${accountRoleLabel}" /></p>
+                                        <p class="portal-account-profile-name"><c:out value="${currentUser.fullName}" /></p>
+                                        <p class="portal-account-detail"><c:out value="${currentUser.email}" /></p>
+                                    </div>
                                     <a href="<c:out value='${favoritesUrl}' />" <c:if test="${activePage eq 'favorites'}">aria-current="page"</c:if>>Ngành quan tâm</a>
                                     <c:if test="${currentUser.admin}">
                                         <a href="<c:out value='${adminMajorsUrl}' />" <c:if test="${activePage eq 'admin'}">aria-current="page"</c:if>>Quản trị ngành</a>
@@ -117,14 +126,10 @@
                                         <input type="hidden" name="csrfToken" value="<c:out value='${csrfToken}' />">
                                         <button type="submit">Đăng xuất</button>
                                     </form>
-                                </c:when>
-                                <c:otherwise>
-                                    <a href="<c:out value='${loginUrl}' />" <c:if test="${activePage eq 'login'}">aria-current="page"</c:if>>Đăng nhập</a>
-                                    <a href="<c:out value='${registerUrl}' />" <c:if test="${activePage eq 'register'}">aria-current="page"</c:if>>Đăng ký</a>
-                                </c:otherwise>
-                            </c:choose>
-                        </div>
-                    </details>
+                                </div>
+                            </details>
+                        </c:otherwise>
+                    </c:choose>
                 </div>
                 <nav class="site-nav portal-nav" aria-label="Điều hướng chính">
                     <div class="portal-nav-inner">

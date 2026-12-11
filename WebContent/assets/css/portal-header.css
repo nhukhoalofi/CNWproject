@@ -80,6 +80,17 @@
     color: #fce0a0;
     text-decoration: underline;
 }
+.portal-auth-links { flex-wrap: nowrap; }
+.portal-auth-links .portal-register-link {
+    padding-inline: 0.65rem;
+    border-radius: 4px;
+    background: #f7fbf8;
+    color: var(--portal-green);
+}
+.portal-auth-links .portal-register-link:hover, .portal-auth-links .portal-register-link[aria-current] {
+    background: #e0eee5;
+    color: var(--portal-green);
+}
 .portal-header :focus-visible { outline-color: #ffe19e; outline-offset: 2px; }
 
 .portal-nav {
@@ -266,11 +277,18 @@
 }
 .portal-account-trigger:hover,
 .portal-account-toggle[open] > .portal-account-trigger { background: #e0eee5; }
+.portal-account-label {
+    display: grid;
+    gap: 0.1rem;
+    line-height: 1.15;
+    text-align: left;
+}
 .portal-account-name {
     max-inline-size: clamp(6.25rem, 18vw, 11rem);
     overflow: hidden;
     text-overflow: ellipsis;
 }
+.portal-account-role-text { color: #3b6453; font-size: 0.71rem; font-weight: 650; }
 .portal-account-icon {
     position: relative;
     width: 0.92rem;
@@ -296,7 +314,29 @@
     height: 0.34rem;
     border-radius: 0.6rem 0.6rem 0.12rem 0.12rem;
 }
-.portal-account-panel { width: min(13.75rem, 100vw - 2rem); padding: 0.25rem 0; }
+.portal-account-panel { width: min(17rem, 100vw - 2rem); padding-bottom: 0.25rem; }
+.portal-account-identity {
+    display: grid;
+    gap: 0.15rem;
+    padding: 0.75rem 0.85rem;
+    border-bottom: 1px solid #dbe6de;
+    background: #f7fbf8;
+    color: var(--ink);
+    overflow-wrap: anywhere;
+}
+.portal-account-profile-name { font-weight: 800; }
+.portal-account-detail { color: #3b6453; font-size: 0.83rem; }
+.portal-account-role {
+    width: fit-content;
+    margin-bottom: 0.15rem;
+    padding: 0.05rem 0.4rem;
+    border-radius: 0.25rem;
+    background: #dceee3;
+    color: #174f37;
+    font-size: 0.74rem;
+    font-weight: 750;
+}
+.portal-account-role-admin { background: #f5e6bf; color: #63441a; }
 .portal-account-panel a, .portal-account-panel button {
     display: flex;
     width: 100%;
@@ -309,6 +349,7 @@
     font: inherit;
     font-weight: 650;
     text-align: left;
+    text-decoration: none;
     cursor: pointer;
 }
 .portal-account-panel a:hover, .portal-account-panel a[aria-current], .portal-account-panel button:hover {
