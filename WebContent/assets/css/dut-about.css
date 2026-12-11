@@ -1,0 +1,88 @@
+.campus-about .campus-mast {
+    margin-bottom: clamp(1.8rem, 4vw, 3.5rem);
+}
+
+.about-section + .about-section {
+    margin-top: clamp(2.1rem, 5vw, 4.25rem);
+    padding-top: clamp(2.1rem, 5vw, 4.25rem);
+    border-top: 1px solid var(--line);
+}
+
+.about-section p {
+    max-width: 65ch;
+    line-height: 1.65;
+}
+
+.about-section h2 + p,
+.about-section h3 + p,
+.about-section p + p {
+    margin-top: 0.75rem;
+}
+
+.about-section .about-source {
+    margin-top: 1.6rem;
+    color: var(--muted);
+    font-size: 0.875rem;
+}
+
+.about-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(1rem, 3vw, 2.5rem);
+    margin: 1.4rem 0 0;
+}
+
+.about-grid-three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+.about-grid > * {
+    padding-top: 0.85rem;
+    border-top: 1px solid var(--line);
+}
+
+.about-values dt,
+.about-program-list dt {
+    color: var(--deep);
+    font-family: var(--font-display);
+    font-size: 1.125rem;
+    font-weight: 750;
+}
+
+.about-values dd,
+.about-program-list dd {
+    max-width: 66ch;
+    margin: 0;
+}
+
+.about-values dd { margin-top: 0.35rem; }
+
+.about-program-list { margin: 1.3rem 0 0; }
+
+.about-program-list > div {
+    display: grid;
+    grid-template-columns: minmax(8rem, 0.24fr) minmax(0, 1fr);
+    gap: 0.35rem 1.25rem;
+    padding-block: 0.85rem;
+    border-bottom: 1px solid var(--line);
+}
+
+.about-timeline dt {
+    font-size: clamp(1.12rem, 3vw, 1.8rem);
+    white-space: nowrap;
+}
+
+.about-timeline dd > strong {
+    display: block;
+    margin-bottom: 0.15rem;
+}
+
+.about-landscape img {
+    aspect-ratio: 1.5;
+    object-position: center;
+}
+
+@media (max-width: 44rem) {
+    .about-grid,
+    .about-program-list > div {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}

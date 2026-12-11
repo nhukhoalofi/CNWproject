@@ -1,0 +1,31 @@
+<%@ page pageEncoding="UTF-8" %>
+    </main>
+    <c:url var="imageCreditsUrl" value="/assets/images/credits.html" />
+    <footer class="site-footer">
+        <div class="wrap footer-content">
+            <div>
+                <a class="footer-name" href="<c:out value='${homeUrl}' />">Trường Đại học Bách khoa, Đại học Đà Nẵng</a>
+                <p>54 Nguyễn Lương Bằng, phường Liên Chiểu, Đà Nẵng</p>
+            </div>
+            <div class="footer-links">
+                <h2>Khám phá DUT</h2>
+                <a href="<c:out value='${newsUrl}' />">Tin tức</a>
+                <a href="<c:out value='${departmentsUrl}' />">Khoa đào tạo</a>
+                <a href="<c:out value='${majorsUrl}' />">Tra cứu ngành</a>
+                <a href="<c:out value='${studentActivitiesUrl}' />">Hoạt động sinh viên</a>
+                <a href="<c:out value='${facilitiesUrl}' />">Cơ sở vật chất</a>
+            </div>
+            <div class="footer-links">
+                <h2>Liên hệ</h2>
+                <a href="<c:out value='${contactUrl}' />">Thông tin liên hệ</a>
+                <a href="tel:+842363842308">0236 384 2308</a>
+                <span>tchc.dhbk@dut.udn.vn</span>
+            </div>
+        </div>
+        <div class="wrap footer-bottom">
+            <p class="footer-project">Bài tập nhóm JSP–Servlet</p>
+            <a href="<c:out value='${imageCreditsUrl}' />">Nguồn ảnh</a>
+        </div>
+    </footer>
+</body>
+</html>

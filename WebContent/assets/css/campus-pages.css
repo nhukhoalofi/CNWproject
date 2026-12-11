@@ -1,0 +1,433 @@
+.campus-page {
+    --campus-space: clamp(2.5rem, 6vw, 5.5rem);
+    --campus-gap: clamp(1.5rem, 5vw, 4.5rem);
+    padding-block: var(--campus-space);
+}
+
+.campus-mast {
+    display: grid;
+    gap: var(--campus-gap);
+    margin-bottom: var(--campus-space);
+}
+
+.campus-split {
+    grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+    align-items: center;
+}
+
+.campus-page h1,
+.campus-page h2 {
+    font-family: var(--font-display, "Segoe UI", sans-serif);
+    text-wrap: balance;
+}
+
+.campus-page h1 {
+    font-size: clamp(2.9rem, 6vw, 5.5rem);
+    line-height: 1.02;
+    letter-spacing: -0.035em;
+}
+
+.campus-page h2 {
+    font-size: clamp(1.95rem, 3.8vw, 3.3rem);
+    line-height: 1.1;
+}
+
+.campus-page h3 {
+    font-size: 1.125rem;
+    line-height: 1.35;
+}
+
+.campus-intro > p {
+    max-width: 58ch;
+    margin-top: 1.35rem;
+    color: var(--muted);
+    font-size: clamp(1.08rem, 1.7vw, 1.28rem);
+    line-height: 1.6;
+}
+
+.campus-link {
+    display: inline-block;
+    margin-top: 1.2rem;
+    color: var(--teal);
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 0.26em;
+}
+
+.campus-link:hover {
+    color: var(--deep);
+    text-decoration-thickness: 2px;
+}
+
+.campus-figure {
+    min-width: 0;
+    margin: 0;
+}
+
+.campus-figure img {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+}
+
+.campus-mast-photo img {
+    aspect-ratio: 1.45;
+}
+
+.campus-about .campus-mast-photo img {
+    object-position: center 36%;
+}
+
+.campus-figure figcaption {
+    margin-top: 0.55rem;
+    color: var(--muted);
+    font-size: 0.875rem;
+    line-height: 1.4;
+}
+
+.campus-section {
+    padding-block: var(--campus-space);
+    border-top: 1px solid var(--line);
+}
+
+.campus-page .campus-section:last-child {
+    padding-bottom: 0;
+}
+
+.campus-section h2 + p,
+.campus-tour-intro h2 + p {
+    margin-top: 0.8rem;
+}
+
+.campus-section p,
+.campus-tour-intro p {
+    max-width: 65ch;
+}
+
+.campus-history,
+.campus-editorial-grid,
+.campus-tour-feature {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--campus-gap);
+}
+
+.campus-history {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    align-items: center;
+}
+
+.campus-timeline {
+    margin: 1.35rem 0 0;
+}
+
+.campus-timeline > div,
+.campus-contact-list > div {
+    display: grid;
+    grid-template-columns: minmax(5.4rem, 0.26fr) minmax(0, 1fr);
+    gap: 0.4rem 1.1rem;
+    padding-block: 0.8rem;
+    border-bottom: 1px solid var(--line);
+}
+
+.campus-timeline dt {
+    color: var(--teal);
+    font-family: var(--font-display, "Segoe UI", sans-serif);
+    font-size: clamp(1.25rem, 2.8vw, 2rem);
+    font-weight: 700;
+    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
+}
+
+.campus-timeline dd,
+.campus-contact-list dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.campus-archive-photo {
+    width: min(100%, 26.5rem);
+    justify-self: end;
+}
+
+.campus-editorial-grid h3 {
+    margin-top: 1.15rem;
+}
+
+.campus-editorial-grid h3 + p {
+    margin-top: 0.35rem;
+}
+
+.campus-facility-mast {
+    margin-bottom: clamp(1.7rem, 4vw, 3.25rem);
+}
+
+.campus-tour-panorama img {
+    aspect-ratio: 2.6;
+    object-position: center 39%;
+}
+
+.campus-tour-intro {
+    max-width: 46rem;
+    padding-block: clamp(1.6rem, 4vw, 3rem);
+}
+
+.campus-facilities [id][tabindex="-1"] { scroll-margin-block-start: 1.5rem; }
+
+.campus-map-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr);
+    align-items: start;
+    gap: clamp(1.2rem, 3vw, 2.8rem);
+    margin-top: clamp(1.2rem, 3vw, 2rem);
+}
+
+.campus-map-figure { margin: 0; }
+
+.campus-map-canvas {
+    position: relative;
+    isolation: isolate;
+    width: 100%;
+    min-height: 22rem;
+    aspect-ratio: 1.64;
+    border: 1px solid #b9d4c6;
+    background-color: #e8f1e8;
+    background-image:
+        linear-gradient(90deg, #f7fbf6 1px, transparent 1px),
+        linear-gradient(#f7fbf6 1px, transparent 1px);
+    background-size: 1.85rem 1.85rem;
+}
+
+.campus-map-canvas::before,
+.campus-map-canvas::after {
+    position: absolute;
+    z-index: -1;
+    border: 1px solid #bed9c7;
+    border-radius: 0.7rem;
+    background: #d8e9d9;
+    content: "";
+}
+
+.campus-map-canvas::before { inset: 9% 50% 43% 8%; }
+.campus-map-canvas::after { inset: 11% 10% 41% 61%; }
+
+.campus-map-path {
+    position: absolute;
+    background: #fcfdfa;
+    border: 1px solid #ccddce;
+}
+
+.campus-map-path-main { inset: 8% 41% 6% 54%; }
+.campus-map-path-cross { inset: 47% 6% 47% 10%; }
+.campus-map-path-street { inset: auto 0 0; height: 10%; background: #f9f4e8; border-inline: 0; }
+
+.campus-map-road-name {
+    position: absolute;
+    inset: auto 0 2%;
+    color: #385749;
+    text-align: center;
+    font-size: clamp(0.7rem, 1.15vw, 0.91rem);
+    font-weight: 650;
+}
+
+.campus-map-points { list-style: none; margin: 0; padding: 0; }
+
+.campus-map-point {
+    position: absolute;
+    inset-inline-start: var(--map-x);
+    inset-block-start: var(--map-y);
+    translate: -50% -50%;
+}
+
+.campus-map-point-entry { --map-x: 56%; --map-y: 86%; }
+.campus-map-point-library { --map-x: 34%; --map-y: 73%; }
+.campus-map-point-b { --map-x: 41%; --map-y: 57%; }
+.campus-map-point-f { --map-x: 31%; --map-y: 41%; }
+.campus-map-point-a { --map-x: 44%; --map-y: 19%; }
+.campus-map-point-lab { --map-x: 16%; --map-y: 21%; }
+.campus-map-point-s { --map-x: 77%; --map-y: 18%; }
+.campus-map-point-e { --map-x: 76%; --map-y: 39%; }
+
+.campus-map-point a {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.38rem;
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    padding-inline: 0.68rem;
+    border: 1px solid #b3cebf;
+    border-radius: 0.32rem;
+    background: #fff;
+    box-shadow: 0 0.19rem 0.4rem rgb(8 53 40 / 9%);
+    color: var(--deep);
+    font-weight: 750;
+    line-height: 1.2;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.campus-map-point-entry a {
+    background: #f8e5ac;
+    border-color: #e2c56c;
+    color: #30321b;
+    font-size: 0.85rem;
+}
+
+.campus-map-point a:hover,
+.campus-map-point a:focus-visible { border-color: var(--deep); background: var(--deep); color: #fff; }
+.campus-map-detail { font-size: 0.79rem; font-weight: 650; }
+
+.campus-map-figure figcaption { margin-top: 0.55rem; color: var(--muted); font-size: 0.875rem; }
+
+.campus-map-guide { display: grid; border-top: 1px solid var(--line); }
+.campus-map-guide a {
+    display: grid;
+    grid-template-columns: minmax(5.2rem, auto) minmax(0, 1fr);
+    gap: 0.65rem;
+    align-items: baseline;
+    padding: 0.8rem 0.35rem;
+    border-bottom: 1px solid var(--line);
+    color: var(--deep);
+    text-decoration: none;
+    text-underline-offset: 0.2em;
+}
+.campus-map-guide a span { color: var(--teal); font-size: 0.83rem; font-weight: 750; white-space: nowrap; }
+.campus-map-guide a:hover { background: var(--tint); text-decoration: underline; }
+
+.campus-tour-feature {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    align-items: center;
+}
+
+.campus-tour-feature img {
+    aspect-ratio: 1.55;
+}
+
+.campus-smart-building-photo { width: min(100%, 26rem); }
+.campus-smart-building-photo img { aspect-ratio: 4 / 5; object-position: center 48%; }
+
+.campus-tour-reversed {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+}
+
+.campus-lecture-photo img { object-position: 54% bottom; }
+
+.campus-building-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--campus-gap);
+    margin-top: clamp(1.55rem, 4vw, 3rem);
+}
+.campus-building .campus-figure img { aspect-ratio: 1.7; }
+.campus-building h3 { margin-top: 0.9rem; color: var(--deep); font-size: clamp(1.35rem, 2vw, 1.75rem); }
+.campus-building p { margin-top: 0.35rem; }
+
+.campus-lab-list { margin: 1.2rem 0 0; border-top: 1px solid var(--line); }
+.campus-lab-list > div {
+    display: grid;
+    grid-template-columns: 4.25rem minmax(0, 1fr);
+    align-items: baseline;
+    gap: 0.6rem;
+    padding: 0.56rem 0;
+    border-bottom: 1px solid var(--line);
+}
+.campus-lab-list dt { color: var(--deep); font-weight: 750; }
+.campus-lab-list dd { margin: 0; }
+
+.campus-contact .campus-mast {
+    margin-bottom: 0;
+}
+
+.campus-contact-list {
+    margin-block: 1.35rem 1.55rem;
+    border-top: 1px solid var(--line);
+}
+
+.campus-address {
+    font-style: normal;
+}
+
+.campus-contact-list dt {
+    font-weight: 650;
+}
+
+.campus-route-button {
+    min-height: 2.9rem;
+}
+
+.campus-directory {
+    padding: 0;
+    margin: 1.4rem 0 0;
+    border-top: 1px solid var(--line);
+    list-style: none;
+}
+
+.campus-directory-item {
+    display: grid;
+    grid-template-columns: minmax(0, 0.65fr) minmax(0, 1fr);
+    align-items: baseline;
+    gap: 0.65rem var(--campus-gap);
+    padding-block: clamp(1.25rem, 3vw, 2.05rem);
+    border-bottom: 1px solid var(--line);
+}
+
+.campus-directory-item h3 {
+    font-family: var(--font-display, "Segoe UI", sans-serif);
+    font-size: clamp(1.2rem, 2.2vw, 1.6rem);
+    font-weight: 700;
+    text-wrap: balance;
+}
+
+.campus-directory-item p,
+.campus-note {
+    color: var(--muted);
+}
+
+.campus-directory-item .campus-link {
+    margin-top: 0.6rem;
+}
+
+.campus-note {
+    margin-top: 1.25rem;
+    font-size: 0.92rem;
+}
+
+@media (max-width: 59rem) {
+    .campus-map-layout { grid-template-columns: minmax(0, 1fr); }
+    .campus-map-guide { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 1.2rem; }
+}
+
+@media (max-width: 44rem) {
+    .campus-split,
+    .campus-history,
+    .campus-editorial-grid,
+    .campus-tour-feature,
+    .campus-building-grid,
+    .campus-directory-item {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .campus-archive-photo {
+        justify-self: start;
+    }
+
+    .campus-tour-panorama img {
+        aspect-ratio: 1.5;
+    }
+}
+
+@media (max-width: 36rem) {
+    .campus-map-detail { display: none; }
+    .campus-map-guide { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 24rem) {
+    .campus-page h1 {
+        font-size: clamp(2.45rem, 12vw, 2.9rem);
+    }
+
+    .campus-contact-list > div {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}

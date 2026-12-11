@@ -1,0 +1,45 @@
+<%@ page pageEncoding="UTF-8" %>
+<c:url var="dutCampusGrounds" value="/assets/images/dut-khuon-vien-xanh.webp" />
+<c:url var="dutCampusLibrary" value="/assets/images/dut-trung-tam-hoc-lieu.webp" />
+<c:url var="dutCampusWorkshop" value="/assets/images/dut-trien-lam-sinh-vien-2026.webp" />
+<section class="dut-campus" id="khuon-vien" aria-labelledby="dut-campus-title" tabindex="-1">
+    <div class="wrap section">
+        <div class="dut-campus-heading">
+            <div>
+                <h2 id="dut-campus-title">Một vòng Bách khoa</h2>
+                <p>Khám phá giảng đường, thư viện và các không gian thực hành tại khuôn viên trường ở 54 Nguyễn Lương Bằng, Đà Nẵng.</p>
+            </div>
+            <a class="dut-campus-section-link" href="<c:out value='${facilitiesUrl}' />">
+                Xem cơ sở vật chất <span class="link-arrow" aria-hidden="true"></span>
+            </a>
+        </div>
+
+        <div class="dut-campus-mosaic">
+            <a class="dut-campus-tile dut-campus-tile-main" href="<c:out value='${facilitiesGalleryUrl}' />" aria-labelledby="dut-campus-grounds-title">
+                <img src="<c:out value='${dutCampusGrounds}' />" alt="Chữ DUT đặt trên thảm cỏ dưới hàng cây trong khuôn viên" width="1360" height="1020" loading="lazy" decoding="async">
+                <div class="dut-campus-tile-copy">
+                    <h3 id="dut-campus-grounds-title">Khuôn viên và giảng đường</h3>
+                    <span class="dut-campus-tile-arrow link-arrow" aria-hidden="true"></span>
+                </div>
+            </a>
+            <a class="dut-campus-tile dut-campus-tile-library" href="<c:out value='${facilitiesLibraryUrl}' />" aria-labelledby="dut-campus-library-title">
+                <img src="<c:out value='${dutCampusLibrary}' />" alt="Sinh viên đứng trước biển Trung tâm Học liệu và Truyền thông" width="1360" height="827" loading="lazy" decoding="async">
+                <div class="dut-campus-tile-copy">
+                    <h3 id="dut-campus-library-title">Thư viện và học liệu</h3>
+                    <span class="dut-campus-tile-arrow link-arrow" aria-hidden="true"></span>
+                </div>
+            </a>
+            <a class="dut-campus-tile dut-campus-tile-workshop" href="<c:out value='${facilitiesLabsUrl}' />" aria-labelledby="dut-campus-workshop-title" aria-describedby="dut-campus-workshop-caption">
+                <img src="<c:out value='${dutCampusWorkshop}' />" alt="Sinh viên giới thiệu mô hình kỹ thuật tại gian trưng bày của Khoa Cơ khí" width="850" height="588" loading="lazy" decoding="async">
+                <div class="dut-campus-tile-copy">
+                    <div>
+                        <p id="dut-campus-workshop-caption">Triển lãm khoa học và công nghệ, 2026</p>
+                        <h3 id="dut-campus-workshop-title">Thí nghiệm và thực hành</h3>
+                    </div>
+                    <span class="dut-campus-tile-arrow link-arrow" aria-hidden="true"></span>
+                </div>
+            </a>
+        </div>
+    </div>
+</section>
+

@@ -1,0 +1,20 @@
+<%@ page pageEncoding="UTF-8" %>
+<form class="search-form" method="get" action="<c:out value='${searchUrl}' />" role="search" aria-label="Tìm ngành đào tạo">
+    <div class="field">
+        <label for="q">Từ khóa</label>
+        <input id="q" name="q" type="search" maxlength="100" value="<c:out value='${q}' />" placeholder="Nhập tên hoặc mã ngành">
+    </div>
+    <div class="field">
+        <label for="department">Khoa đào tạo</label>
+        <select id="department" name="department">
+            <option value="">Tất cả các khoa</option>
+            <c:forEach var="department" items="${departments}">
+                <option value="<c:out value='${department.id}' />" <c:if test="${departmentId eq department.id}">selected</c:if>><c:out value="${department.name}" /></option>
+            </c:forEach>
+        </select>
+    </div>
+    <button class="button button-primary" type="submit">Tìm kiếm</button>
+    <c:if test="${not empty q or not empty departmentId}">
+        <a class="button button-outline" href="<c:out value='${searchUrl}' />">Xóa bộ lọc</a>
+    </c:if>
+</form>

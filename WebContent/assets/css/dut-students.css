@@ -1,0 +1,105 @@
+.student-page h1 {
+    font-size: clamp(2.6rem, 5.1vw, 4.7rem);
+    text-wrap: pretty;
+}
+
+.student-hero {
+    display: grid;
+    gap: var(--campus-gap);
+    margin-bottom: clamp(2rem, 4vw, 3.4rem);
+}
+
+.student-hero .campus-figure img {
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+}
+
+.student-content > * + * { margin-top: clamp(2.3rem, 5vw, 4.5rem); }
+.student-feature {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+    gap: var(--campus-gap);
+}
+
+.student-feature + .student-feature {
+    padding-top: clamp(2.3rem, 5vw, 4.5rem);
+    border-top: 1px solid var(--line);
+}
+
+.student-feature-copy > * + *,
+.student-article > * + * { margin-top: 0.8rem; }
+.student-feature-copy p,
+.student-article p,
+.student-club-copy p { max-width: 65ch; color: var(--muted); }
+
+.student-feature-copy ul {
+    margin-block: 0.8rem 0;
+    padding-inline-start: 1.15rem;
+}
+
+.student-feature-copy li + li { margin-top: 0.35rem; }
+.student-article-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(1.3rem, 3vw, 2.75rem);
+}
+
+.student-article-grid img {
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+}
+
+.student-club-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: clamp(1.5rem, 5vw, 4.5rem);
+    margin-block: 1.3rem 0;
+    padding: 0;
+    list-style: none;
+}
+
+.student-club {
+    display: grid;
+    grid-template-columns: clamp(4.25rem, 7vw, 5.65rem) minmax(0, 1fr);
+    align-items: start;
+    gap: clamp(0.95rem, 2vw, 1.5rem);
+    padding-block: clamp(1.35rem, 3vw, 2rem);
+    border-top: 1px solid var(--line);
+}
+
+.student-club-mark {
+    display: grid;
+    align-content: center;
+    aspect-ratio: 1;
+    padding: 0.4rem;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    text-align: center;
+}
+
+.student-club-mark img { aspect-ratio: 1; object-fit: contain; }
+.student-club-monogram {
+    color: var(--deep);
+    font: 800 0.88rem / 1.15 var(--font-display);
+    overflow-wrap: anywhere;
+}
+
+.student-club-mark small { color: var(--muted); font-size: 0.66rem; }
+.student-club-copy > * + * { margin-top: 0.45rem; }
+.student-club-type { color: var(--teal); font-size: 0.88rem; font-weight: 700; }
+.student-source { color: var(--muted); font-size: 0.86rem; }
+
+@media (max-width: 52rem) {
+    .student-article-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 44rem) {
+    .student-feature,
+    .student-article-grid,
+    .student-club-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 24rem) {
+    .student-page h1 { font-size: clamp(2.35rem, 11vw, 2.8rem); }
+}

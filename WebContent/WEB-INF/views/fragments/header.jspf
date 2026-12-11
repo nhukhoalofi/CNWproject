@@ -1,0 +1,180 @@
+﻿<%@ page pageEncoding="UTF-8" session="false" %>
+<c:url var="homeUrl" value="/" />
+<c:url var="aboutUrl" value="/about" />
+<c:url var="aboutHistoryUrl" value="/about/history" />
+<c:url var="aboutMissionUrl" value="/about/mission" />
+<c:url var="aboutAccreditationUrl" value="/about/accreditation" />
+<c:url var="newsUrl" value="/news" />
+<c:url var="departmentsUrl" value="/departments" />
+<c:url var="majorsUrl" value="/majors" />
+<c:url var="studentUnionUrl" value="/students/union" />
+<c:url var="studentClubsUrl" value="/students/clubs" />
+<c:url var="studentActivitiesUrl" value="/students/activities" />
+<c:url var="facilitiesUrl" value="/facilities" />
+<c:url var="facilitiesMapUrl" value="/facilities/map" />
+<c:url var="facilitiesGalleryUrl" value="/facilities/gallery" />
+<c:url var="facilitiesLibraryUrl" value="/facilities/library" />
+<c:url var="facilitiesLabsUrl" value="/facilities/labs" />
+<c:url var="contactUrl" value="/contact" />
+<c:url var="loginUrl" value="/login" />
+<c:url var="registerUrl" value="/register" />
+<c:url var="logoutUrl" value="/logout" />
+<c:url var="favoritesUrl" value="/favorites" />
+<c:url var="adminMajorsUrl" value="/admin/majors" />
+<c:url var="adminNewsUrl" value="/admin/news" />
+<c:url var="stylesheetUrl" value="/assets/css/site.css"><c:param name="v" value="3" /></c:url>
+<c:url var="portalHeaderStylesheetUrl" value="/assets/css/portal-header.css"><c:param name="v" value="5" /></c:url>
+<c:url var="campusStylesheetUrl" value="/assets/css/campus-pages.css"><c:param name="v" value="4" /></c:url>
+<c:url var="dutAboutStylesheetUrl" value="/assets/css/dut-about.css" />
+<c:url var="dutStudentsStylesheetUrl" value="/assets/css/dut-students.css" />
+<c:url var="portalHomeStylesheetUrl" value="/assets/css/portal-home.css"><c:param name="v" value="5" /></c:url>
+<c:url var="dutCampusStylesheetUrl" value="/assets/css/dut-campus.css" />
+<c:url var="dutNewsStylesheetUrl" value="/assets/css/dut-news.css"><c:param name="v" value="1" /></c:url>
+<c:url var="navigationScriptUrl" value="/assets/js/navigation.js" />
+<c:url var="campusGalleryScriptUrl" value="/assets/js/campus-gallery.js"><c:param name="v" value="5" /></c:url>
+<c:url var="dutMarkUrl" value="/assets/images/dut-mark.webp" />
+<!doctype html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title><c:out value="${pageTitle}" /> · Trường Đại học Bách khoa, ĐHĐN</title>
+    <link rel="stylesheet" href="<c:out value='${stylesheetUrl}' />">
+    <link rel="stylesheet" href="<c:out value='${portalHeaderStylesheetUrl}' />">
+    <c:if test="${activePage eq 'about' or activePage eq 'students' or activePage eq 'facilities' or activePage eq 'contact' or activePage eq 'departments'}">
+        <link rel="stylesheet" href="<c:out value='${campusStylesheetUrl}' />">
+    </c:if>
+    <c:if test="${activePage eq 'about'}">
+        <link rel="stylesheet" href="<c:out value='${dutAboutStylesheetUrl}' />">
+    </c:if>
+    <c:if test="${activePage eq 'students'}">
+        <link rel="stylesheet" href="<c:out value='${dutStudentsStylesheetUrl}' />">
+    </c:if>
+    <c:if test="${activePage eq 'home'}">
+        <link rel="stylesheet" href="<c:out value='${portalHomeStylesheetUrl}' />">
+        <link rel="stylesheet" href="<c:out value='${dutCampusStylesheetUrl}' />">
+        <script defer src="<c:out value='${campusGalleryScriptUrl}' />"></script>
+    </c:if>
+    <c:if test="${activePage eq 'home' or activePage eq 'news'}">
+        <link rel="stylesheet" href="<c:out value='${dutNewsStylesheetUrl}' />">
+    </c:if>
+    <script defer src="<c:out value='${navigationScriptUrl}' />"></script>
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Chuyển đến nội dung chính</a>
+    <header class="site-header portal-header" id="dau-trang" tabindex="-1">
+        <div class="portal-header-grid">
+            <div class="portal-masthead">
+                <a class="brand" href="<c:out value='${homeUrl}' />" aria-label="Trang chủ Trường Đại học Bách khoa, Đại học Đà Nẵng">
+                    <img class="brand-mark" src="<c:out value='${dutMarkUrl}' />" alt="" width="192" height="192">
+                    <span class="brand-copy">
+                        <span class="brand-name">Trường Đại học Bách khoa</span>
+                        <span class="brand-parent">Đại học Đà Nẵng</span>
+                        <span class="brand-english" lang="en">Danang University of Science and Technology</span>
+                    </span>
+                </a>
+                <button class="menu-toggle" type="button" aria-controls="site-menu" aria-expanded="false" hidden>
+                    <span class="menu-icon" aria-hidden="true"></span> Menu
+                </button>
+            </div>
+            <div class="header-menu portal-menu" id="site-menu">
+                <div class="portal-utilities">
+                    <div class="portal-utility-links">
+                        <a href="<c:out value='${contactUrl}' />" <c:if test="${activePage eq 'contact'}">aria-current="page"</c:if>>Liên hệ</a>
+                    </div>
+                    <details class="portal-search-toggle">
+                        <summary class="portal-search-trigger" aria-controls="portal-search-panel">
+                            <span class="portal-search-icon" aria-hidden="true"></span>
+                            <span class="visually-hidden">Mở ô tìm ngành</span>
+                        </summary>
+                        <form class="portal-search" id="portal-search-panel" action="<c:out value='${majorsUrl}' />" method="get" role="search" aria-label="Tra cứu ngành từ đầu trang">
+                            <label class="visually-hidden" for="portal-major-query">Tên hoặc mã ngành</label>
+                            <input id="portal-major-query" type="search" name="q" maxlength="100" placeholder="Tên hoặc mã ngành" required>
+                            <button class="button button-primary" type="submit">Tìm</button>
+                        </form>
+                    </details>
+                    <details class="portal-account-toggle">
+                        <summary class="portal-account-trigger" aria-controls="portal-account-panel">
+                            <span class="portal-account-icon" aria-hidden="true"></span>
+                            <c:choose>
+                                <c:when test="${not empty currentUser}">
+                                    <span class="visually-hidden">Tài khoản của </span>
+                                    <span class="portal-account-name" title="<c:out value='${currentUser.fullName}' />"><c:out value="${currentUser.fullName}" /></span>
+                                </c:when>
+                                <c:otherwise>Tài khoản</c:otherwise>
+                            </c:choose>
+                            <span class="portal-nav-chevron" aria-hidden="true"></span>
+                        </summary>
+                        <div class="portal-account-panel" id="portal-account-panel">
+                            <c:choose>
+                                <c:when test="${not empty currentUser}">
+                                    <a href="<c:out value='${favoritesUrl}' />" <c:if test="${activePage eq 'favorites'}">aria-current="page"</c:if>>Ngành quan tâm</a>
+                                    <c:if test="${currentUser.admin}">
+                                        <a href="<c:out value='${adminMajorsUrl}' />" <c:if test="${activePage eq 'admin'}">aria-current="page"</c:if>>Quản trị ngành</a>
+                                        <a href="<c:out value='${adminNewsUrl}' />" <c:if test="${activePage eq 'adminNews'}">aria-current="page"</c:if>>Quản trị tin tức</a>
+                                    </c:if>
+                                    <form method="post" action="<c:out value='${logoutUrl}' />">
+                                        <input type="hidden" name="csrfToken" value="<c:out value='${csrfToken}' />">
+                                        <button type="submit">Đăng xuất</button>
+                                    </form>
+                                </c:when>
+                                <c:otherwise>
+                                    <a href="<c:out value='${loginUrl}' />" <c:if test="${activePage eq 'login'}">aria-current="page"</c:if>>Đăng nhập</a>
+                                    <a href="<c:out value='${registerUrl}' />" <c:if test="${activePage eq 'register'}">aria-current="page"</c:if>>Đăng ký</a>
+                                </c:otherwise>
+                            </c:choose>
+                        </div>
+                    </details>
+                </div>
+                <nav class="site-nav portal-nav" aria-label="Điều hướng chính">
+                    <div class="portal-nav-inner">
+                        <div class="nav-links portal-primary">
+                            <a class="portal-nav-link" href="<c:out value='${homeUrl}' />" <c:if test="${activePage eq 'home'}">aria-current="page"</c:if>>Trang chủ</a>
+                            <details class="portal-nav-group" name="dut-portal-navigation" <c:if test="${activePage eq 'about'}">data-section-active</c:if>>
+                                <summary class="portal-nav-trigger" aria-controls="portal-menu-about">Giới thiệu <span aria-hidden="true" class="portal-nav-chevron"></span></summary>
+                                <ul class="portal-dropdown" id="portal-menu-about">
+                                    <li><a href="<c:out value='${aboutUrl}' />" <c:if test="${sectionPage eq 'about'}">aria-current="page"</c:if>>Tổng quan về trường</a></li>
+                                    <li><a href="<c:out value='${aboutHistoryUrl}' />" <c:if test="${sectionPage eq 'about-history'}">aria-current="page"</c:if>>Lịch sử hình thành</a></li>
+                                    <li><a href="<c:out value='${aboutMissionUrl}' />" <c:if test="${sectionPage eq 'about-mission'}">aria-current="page"</c:if>>Sứ mạng và tầm nhìn</a></li>
+                                    <li><a href="<c:out value='${aboutAccreditationUrl}' />" <c:if test="${sectionPage eq 'about-accreditation'}">aria-current="page"</c:if>>Kiểm định chất lượng</a></li>
+                                </ul>
+                            </details>
+                            <a class="portal-nav-link" href="<c:out value='${newsUrl}' />" <c:if test="${activePage eq 'news'}">aria-current="${empty newsArticle ? 'page' : 'location'}"</c:if>>Tin tức</a>
+                            <details class="portal-nav-group" name="dut-portal-navigation" <c:if test="${activePage eq 'departments' or activePage eq 'majors'}">data-section-active</c:if>>
+                                <summary class="portal-nav-trigger" aria-controls="portal-menu-training">Đào tạo <span aria-hidden="true" class="portal-nav-chevron"></span></summary>
+                                <ul class="portal-dropdown" id="portal-menu-training">
+                                    <li><a href="<c:out value='${departmentsUrl}' />" <c:if test="${activePage eq 'departments'}">aria-current="page"</c:if>>Các khoa đào tạo</a></li>
+                                    <li><a href="<c:out value='${majorsUrl}' />" <c:if test="${activePage eq 'majors'}">aria-current="page"</c:if>>Danh sách ngành đào tạo</a></li>
+                                    <li><a href="<c:out value='${homeUrl}' />#dao-tao">Ngành đào tạo nổi bật</a></li>
+                                </ul>
+                            </details>
+                            <details class="portal-nav-group" name="dut-portal-navigation" <c:if test="${activePage eq 'students'}">data-section-active</c:if>>
+                                <summary class="portal-nav-trigger" aria-controls="portal-menu-students">Sinh viên <span aria-hidden="true" class="portal-nav-chevron"></span></summary>
+                                <ul class="portal-dropdown" id="portal-menu-students">
+                                    <li><a href="<c:out value='${studentUnionUrl}' />" <c:if test="${sectionPage eq 'student-union'}">aria-current="page"</c:if>>Đoàn Thanh niên – Hội Sinh viên</a></li>
+                                    <li><a href="<c:out value='${studentClubsUrl}' />" <c:if test="${sectionPage eq 'student-clubs'}">aria-current="page"</c:if>>Câu lạc bộ sinh viên</a></li>
+                                    <li><a href="<c:out value='${studentActivitiesUrl}' />" <c:if test="${sectionPage eq 'student-activities'}">aria-current="page"</c:if>>Hoạt động sinh viên</a></li>
+                                </ul>
+                            </details>
+                            <details class="portal-nav-group" name="dut-portal-navigation" <c:if test="${activePage eq 'facilities'}">data-section-active</c:if>>
+                                <summary class="portal-nav-trigger" aria-controls="portal-menu-campus">Khuôn viên <span aria-hidden="true" class="portal-nav-chevron"></span></summary>
+                                <ul class="portal-dropdown" id="portal-menu-campus">
+                                    <li><a href="<c:out value='${facilitiesUrl}' />" <c:if test="${sectionPage eq 'facilities'}">aria-current="page"</c:if>>Cơ sở vật chất</a></li>
+                                    <li><a href="<c:out value='${facilitiesMapUrl}' />" <c:if test="${sectionPage eq 'facilities-map'}">aria-current="page"</c:if>>Sơ đồ khuôn viên</a></li>
+                                    <li><a href="<c:out value='${facilitiesGalleryUrl}' />" <c:if test="${sectionPage eq 'facilities-gallery'}">aria-current="page"</c:if>>Khuôn viên và giảng đường</a></li>
+                                    <li><a href="<c:out value='${facilitiesLibraryUrl}' />" <c:if test="${sectionPage eq 'facilities-library'}">aria-current="page"</c:if>>Thư viện và học liệu</a></li>
+                                    <li><a href="<c:out value='${facilitiesLabsUrl}' />" <c:if test="${sectionPage eq 'facilities-labs'}">aria-current="page"</c:if>>Phòng thí nghiệm</a></li>
+                                </ul>
+                            </details>
+                            <a class="portal-nav-cta" href="<c:out value='${majorsUrl}' />">Tra cứu ngành</a>
+                        </div>
+                    </div>
+                </nav>
+            </div>
+        </div>
+    </header>
+    <main id="main-content" tabindex="-1">
+        <c:if test="${not empty success}">
+            <div class="wrap flash-wrap"><p class="message message-success" role="status"><c:out value="${success}" /></p></div>
+        </c:if>
+

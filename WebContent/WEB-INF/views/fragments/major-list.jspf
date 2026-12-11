@@ -1,0 +1,33 @@
+<%@ page pageEncoding="UTF-8" %>
+<%@ taglib prefix="fmt" uri="jakarta.tags.fmt" %>
+<fmt:setLocale value="vi_VN" />
+<ul class="major-list" role="list">
+    <c:forEach var="item" items="${majors}">
+        <c:url var="detailUrl" value="/major">
+            <c:param name="id" value="${item.id}" />
+        </c:url>
+        <li class="major-row">
+            <span class="code-label"><span class="visually-hidden">Mã xét tuyển </span><c:out value="${item.code}" /></span>
+            <div class="major-description">
+                <h3><a href="<c:out value='${detailUrl}' />"><c:out value="${item.name}" /><span class="link-arrow" aria-hidden="true"></span></a></h3>
+                <p class="major-department"><c:out value="${item.department.name}" /></p>
+                <c:set var="itemScores" value="${latestAdmissionScores[item.id]}" />
+                <c:if test="${not empty itemScores}">
+                    <p class="major-admission-score">Điểm chuẩn <c:out value="${itemScores[0].year}" />
+                        <strong><fmt:formatNumber value="${itemScores[0].score}" minFractionDigits="2" maxFractionDigits="2" /></strong>
+                        <span>· <c:out value="${itemScores[0].method}" /></span></p>
+                </c:if>
+                <c:if test="${activePage ne 'home'}">
+                    <p class="summary"><c:out value="${item.summary}" /></p>
+                </c:if>
+            </div>
+            <c:if test="${activePage eq 'favorites'}">
+                <form action="<c:out value='${favoritesUrl}' />" method="post">
+                    <input type="hidden" name="csrfToken" value="<c:out value='${csrfToken}' />">
+                    <input type="hidden" name="majorId" value="<c:out value='${item.id}' />">
+                    <button class="button button-outline button-small" name="action" value="remove" type="submit" aria-label="Bỏ lưu ngành <c:out value='${item.name}' />">Bỏ lưu</button>
+                </form>
+            </c:if>
+        </li>
+    </c:forEach>
+</ul>
